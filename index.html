@@ -49,14 +49,27 @@
 html,body{margin:0;padding:0;}
 body{
   background:
-    radial-gradient(circle at 15% 0%, rgba(139,92,246,0.25), transparent 45%),
-    radial-gradient(circle at 90% 10%, rgba(46,196,182,0.18), transparent 40%),
-    var(--bg);
+    radial-gradient(ellipse 900px 600px at 12% -5%, rgba(255,193,69,0.14), transparent 55%),
+    radial-gradient(ellipse 700px 700px at 100% 0%, rgba(139,92,246,0.30), transparent 50%),
+    radial-gradient(ellipse 900px 700px at 90% 30%, rgba(46,196,182,0.20), transparent 45%),
+    radial-gradient(ellipse 800px 600px at 0% 60%, rgba(255,92,147,0.14), transparent 50%),
+    radial-gradient(ellipse 1000px 800px at 50% 100%, rgba(139,92,246,0.16), transparent 55%),
+    linear-gradient(180deg, #14142c 0%, var(--bg) 40%, #15152e 100%);
+  background-attachment:fixed;
   color:var(--panel);
   font-family:var(--body);
   min-height:100vh;
   -webkit-font-smoothing:antialiased;
+  position:relative;
 }
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  opacity:0.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+.topbar, main, footer, .vip-overlay{position:relative;z-index:1;}
 a{color:inherit;}
 button{font-family:inherit;cursor:pointer;}
 ::selection{background:var(--yellow);color:var(--ink);}
@@ -77,6 +90,7 @@ button{font-family:inherit;cursor:pointer;}
 .logo .peg{
   width:14px;height:14px;border-radius:50%;
   background:conic-gradient(var(--coral),var(--yellow),var(--teal),var(--violet),var(--coral));
+  box-shadow:0 0 12px 1px rgba(255,193,69,0.55);
 }
 .tabs{display:flex;gap:6px;flex-wrap:wrap;}
 .tab-btn{
@@ -122,7 +136,7 @@ main{max-width:1280px;margin:0 auto;padding:0 24px 80px;}
   transition:transform .22s cubic-bezier(.2,.8,.3,1), box-shadow .22s;
   cursor:pointer;text-align:right;
 }
-.peg-card:hover{transform:translateY(-6px) rotate(-0.6deg);box-shadow:0 22px 40px -14px rgba(0,0,0,0.45);}
+.peg-card:hover{transform:translateY(-6px) rotate(-0.6deg);box-shadow:0 22px 40px -14px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,193,69,0.35);}
 .peg-card:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;}
 .peg-hook{
   position:absolute;top:0;right:28px;width:10px;height:18px;border-radius:0 0 6px 6px;
@@ -151,6 +165,43 @@ main{max-width:1280px;margin:0 auto;padding:0 24px 80px;}
 }
 .strip-item{display:flex;gap:10px;align-items:center;font-size:13.5px;color:rgba(255,248,237,0.65);}
 .strip-item b{color:var(--panel);font-family:var(--mono);font-weight:500;}
+
+/* ---------- learn / faq (premium content sections) ---------- */
+.learn-section{margin-top:64px;}
+.learn-h2{
+  font-family:var(--display);font-weight:800;font-size:clamp(24px,3vw,34px);
+  margin:0 0 14px;max-width:640px;
+  background:linear-gradient(120deg,#FFF8ED,#FFC145 60%,#FF6B4A);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.learn-lead{font-size:15px;line-height:1.75;color:rgba(255,248,237,0.7);max-width:720px;margin:0 0 30px;}
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
+.learn-card{
+  background:linear-gradient(165deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:18px;padding:22px 22px 20px;
+  box-shadow:0 1px 0 rgba(255,255,255,0.06) inset, 0 18px 40px -26px rgba(0,0,0,0.6);
+  transition:transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.learn-card:hover{transform:translateY(-3px);border-color:rgba(255,193,69,0.35);background:linear-gradient(165deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));}
+.learn-card h4{font-family:var(--display);font-size:16.5px;margin:0 0 10px;font-weight:700;color:var(--panel);}
+.learn-card p{font-size:13.5px;line-height:1.7;color:rgba(255,248,237,0.62);margin:0;}
+
+.faq-section{margin-top:56px;}
+.faq-list{max-width:820px;display:flex;flex-direction:column;gap:10px;}
+.faq-item{
+  background:rgba(255,255,255,0.035);border:1px solid var(--line);border-radius:14px;
+  padding:4px 20px;transition:border-color .2s ease, background .2s ease;
+}
+.faq-item[open]{background:rgba(255,255,255,0.06);border-color:rgba(255,193,69,0.3);}
+.faq-item summary{
+  padding:16px 0;cursor:pointer;list-style:none;font-family:var(--display);font-weight:600;
+  font-size:15px;color:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary::after{content:'+';font-family:var(--body);font-weight:400;font-size:22px;color:var(--yellow);transition:transform .2s ease;flex:none;}
+.faq-item[open] summary::after{transform:rotate(45deg);}
+.faq-item p{font-size:13.5px;line-height:1.7;color:rgba(255,248,237,0.62);margin:0 0 18px;max-width:680px;}
 
 /* ---------- generic tool shell ---------- */
 .tool-head{padding:38px 4px 22px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;}
@@ -584,6 +635,66 @@ textarea:focus{outline:2px solid var(--teal);}
         <div class="strip-item">🧑‍💻 <b>A 50-year-old</b> — writes real code to build a website</div>
         <div class="strip-item">🔌 Real Supabase / Zapier / Canva connections — see the note below</div>
       </div>
+
+      <div class="learn-section">
+        <div class="eyebrow">/// how it works</div>
+        <h2 class="learn-h2">Five tools, one idea: learn by building</h2>
+        <p class="learn-lead">Creative Studio isn't a video course or a set of instructions to follow — it's a workshop. Every tool below opens straight into something you can touch, break, and rebuild, and every change shows up immediately so you can see cause and effect instead of reading about it.</p>
+
+        <div class="learn-grid">
+          <div class="learn-card">
+            <h4>💻 Build a Website</h4>
+            <p>You get three panes — HTML, CSS, and JavaScript — and a live preview that updates as you type, with no build step and no server round-trip. Start from a blank page or load one of the built-in templates (a profile card, a mini game) to see how real markup, styling, and scripting fit together, then rewrite it however you like. When you're happy with it, download the finished file and open it anywhere.</p>
+          </div>
+          <div class="learn-card">
+            <h4>🏠 Home Design</h4>
+            <p>The home designer renders an actual 3D room using WebGL, drawn in a hand-sketched style rather than photorealistic render. Choose a piece — sofa, bed, plant, wall, roof — click the floor to drop it, then drag anything already placed to reposition it. Stack walls around the edge of the room and add a roof on top to frame out a simple house shape, the same way you'd block out a floor plan before decorating it.</p>
+          </div>
+          <div class="learn-card">
+            <h4>🚗 Car Design</h4>
+            <p>Pick a body style from the dropdown — hatchback, pickup, sports car, and more — and the whole vehicle is generated as individual 3D parts: body panels, wheels, mirrors, a spoiler. Every part is independently draggable, so you can pull a wheel or mirror away from the car to see how it's constructed, then use "Put all parts back" to snap everything home. Toggle extras like a spoiler or roof rack on and off.</p>
+          </div>
+          <div class="learn-card">
+            <h4>🎮 Game Design</h4>
+            <p>This is a level editor for a small top-down maze game. Choose Wall, Coin, Start, or Finish from the palette and click cells on the 12×12 grid to place them, the same basic mechanic real level designers use in tile-based editors. Hit Play and you'll control the character yourself with the arrow keys, collecting coins and reaching the finish line you placed — so you're testing your own design decisions immediately, not just looking at them.</p>
+          </div>
+          <div class="learn-card">
+            <h4>⚡ Automation</h4>
+            <p>Automation platforms like Zapier and Make follow a simple pattern: one trigger ("when this happens"), followed by one or more actions ("do this"). The automation builder here lets you assemble that same trigger-then-action chain from a small palette — a new email arriving, a form being submitted, a daily schedule — and chain actions like sending a Slack message or saving a row to a database. Press Run to watch a simulated log play through each step in order, so the logic clicks before you ever wire up a real account.</p>
+          </div>
+          <div class="learn-card">
+            <h4>🧠 Why one page, five tools</h4>
+            <p>Most beginner tutorials teach one skill in isolation. Creative Studio puts website code, 3D spatial design, game-level logic, and automation thinking side by side on purpose, because they share the same underlying habit: describe what you want in small, testable steps, watch it happen, then adjust. A kid dragging furniture is practicing the same "change something, observe the result" loop as an adult editing CSS.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-section">
+        <div class="eyebrow">/// frequently asked</div>
+        <h2 class="learn-h2">Questions people ask before they start</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I need to install anything or create an account?</summary>
+            <p>No. Every tool runs directly in your browser using standard web technology (HTML, CSS, JavaScript, and WebGL for the 3D tools). There's no sign-up, no download, and nothing to configure before you start building.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is my work saved anywhere?</summary>
+            <p>What you build stays in your browser tab for that session. The website builder lets you download your HTML file when you're done; the other tools are meant for hands-on practice and experimentation rather than long-term project storage, so treat a session as a sketchpad rather than permanent cloud storage.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is this actually suitable for young kids?</summary>
+            <p>The home, car, and game tools are click-and-drag with no reading required beyond simple labels, which is why we describe the age range as 5 to 50. The website builder assumes basic familiarity with typing code, so it's a better fit for older kids and adults who want to learn HTML, CSS, or JavaScript hands-on.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What are the Supabase, Zapier, and Canva mentions about?</summary>
+            <p>The automation builder simulates a trigger-and-action flow that mirrors how real tools like Zapier or Make work, and it references Supabase (database) and Canva (design) as examples of services such a flow could connect to. Creative Studio itself isn't affiliated with any of these companies — it's an independent project that borrows the concept to teach how automation logic is structured.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I use what I build for real projects?</summary>
+            <p>The website builder's downloaded HTML file is a real, working file you can host or extend anywhere. The home, car, and game tools are learning sandboxes rather than production design software, so treat what you make there as practice and inspiration rather than a finished product.</p>
+          </details>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -803,6 +914,8 @@ textarea:focus{outline:2px solid var(--teal);}
       <p style="line-height:1.8;font-size:15px;max-width:720px">Creative Studio is a free, browser-based creative workspace built for one simple reason: most design and code tools are either too complicated for beginners or too limited for people who already know what they're doing. We wanted one place where a five-year-old can drag furniture into a room, and a fifty-year-old can write real HTML and watch it run instantly, without installing anything.</p>
       <p style="line-height:1.8;font-size:15px;max-width:720px">Each tool on this site — the website builder, home designer, car designer, game designer, and automation flow builder — is built entirely with open web technology (HTML, CSS, and JavaScript) that runs directly in your browser. Nothing you create is uploaded anywhere unless you choose to export or download it.</p>
       <p style="line-height:1.8;font-size:15px;max-width:720px">Creative Studio is an independent, self-funded project. We're not affiliated with Google, Supabase, Zapier, or Canva; we simply explain how those services can be connected for people who want to take their projects further.</p>
+      <p style="line-height:1.8;font-size:15px;max-width:720px"><b>Why five tools instead of one.</b> Website code, 3D spatial layout, game-level logic, and automation flows look unrelated on the surface, but they all reward the same habit: make a small change, immediately see what happened, then adjust. We picked these five specifically because each one gives instant, visible feedback — a redrawn preview, a piece snapping into place, a character moving through a maze, a log line appearing — so the connection between "what I changed" and "what happened" never gets lost behind a loading spinner or a build step.</p>
+      <p style="line-height:1.8;font-size:15px;max-width:720px"><b>What we're not.</b> This isn't a game engine, a CAD program, or a replacement for professional design software, and the automation builder doesn't move real data unless you connect real accounts through the tools you already use. It's a place to build intuition before reaching for heavier tools — closer to a workshop with practice materials than a finished factory line.</p>
     </div>
   </section>
 
